@@ -89,7 +89,7 @@
     <nav class="signs" aria-label="See also">
       <a class="ros" id="toRosters" href="#"></a>
       <a class="demo" id="toDemo" href="#"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div><b>In-browser demo</b><span>The quickest look at HappyCamper's core features.</span></div></a>
-      <a id="toDetails" href="#"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>About</b><span>How the app is built, and how data is used.</span></div></a>
+      <a id="toAbout" href="#"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>About</b><span>How the app is built, and how data is used.</span></div></a>
     </nav>
   </main>
   <footer data-foot></footer>
@@ -99,7 +99,7 @@
     var K = window.DLkit, mine = DL.guess();
     var trust = DL.trustHTML;
     DL.trustHTML = function (k) {
-      return k !== "mac" ? trust(k) : "macOS requires these steps for any app not on the App Store. See <a href=\"" + DL.trust.mac.url + "\">Apple's guide</a> for details. HappyCamper's code is open-source, <a href=\"" + DL.links.details + "\">learn more here</a>.";
+      return k !== "mac" ? trust(k) : "macOS requires these steps for any app not on the App Store. See <a href=\"" + DL.trust.mac.url + "\">Apple's guide</a> for details. HappyCamper's code is open-source, <a href=\"" + DL.links.about + "\">learn more here</a>.";
     };
     function osMod(o) {
       return '<div class="mod" data-os="' + o.id + '" tabindex="0"><span class="badge more">For you</span>' + DL.svg(o.icon) +
@@ -140,7 +140,7 @@
     r.href = DL.links.rosters;
     r.innerHTML = K.csv + "<div><b>Download demo rosters</b><span>Four sets of sample rosters to demo in the app.</span></div>";
     document.getElementById("toDemo").href = DL.links.demo;
-    document.getElementById("toDetails").href = DL.links.details;
+    document.getElementById("toAbout").href = DL.links.about;
   }
 </script>
 <script src="../../dl.js"></script>

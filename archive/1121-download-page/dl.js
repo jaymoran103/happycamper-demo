@@ -14,7 +14,7 @@
     links: {
       download: "index.html",
       demo: BASE + "../../site/demo.html",
-      details: BASE + "../1120-page-trio/prototypes/k/details.html",
+      about: BASE + "../1120-page-trio/prototypes/k/details.html",
       rosters: REL + "HappyCamper-demo-data.zip"
     },
     tagline: "Analyze activity assignments, catch oversights, and measure preference satisfaction.",
@@ -64,7 +64,7 @@
     },
     trustHTML: function (key) {
       var t = DL.trust[key];
-      return t.text + ' <a href="' + t.url + '">' + t.guide + "</a>. All of HappyCamper's code is public: <a href=\"" + DL.links.details + '">Details</a>.';
+      return t.text + ' <a href="' + t.url + '">' + t.guide + "</a>. All of HappyCamper's code is public: <a href=\"" + DL.links.about + '">About</a>.';
     }
   });
 
@@ -161,13 +161,13 @@
     if (head) {
       head.className = "bar";
       head.innerHTML = '<div class="in"><a class="home" href="index.html" aria-label="HappyCamper, download page"><img src="' + DL.icon + '" alt=""><span>HappyCamper</span></a>' +
-        '<nav aria-label="HappyCamper pages"><span aria-current="page">Download</span><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.details + '">About</a></nav></div>';
+        '<nav aria-label="HappyCamper pages"><span aria-current="page">Download</span><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.about + '">About</a></nav></div>';
     }
     var foot = document.querySelector("footer[data-foot]");
     if (foot) {
       foot.className = "sitefoot";
       foot.innerHTML = '<div>A free app created by <a href="https://github.com/jaymoran103">Jay Moran</a></div>' +
-        '<div><nav class="footpills" aria-label="HappyCamper pages"><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.details + '">About</a></nav></div>';
+        '<div><nav class="footpills" aria-label="HappyCamper pages"><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.about + '">About</a></nav></div>';
     }
 
     fetch("https://api.github.com/repos/jaymoran103/happycamper-heart/releases/latest")

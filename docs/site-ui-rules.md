@@ -79,7 +79,7 @@ Round `archive/1120-page-trio`, the Details page (formerly Codebase). The model 
 
 ## Current look
 
-- **Header:** a sticky forest-green bar (`#1a672c`). The logo sits directly on the green with the name, on the left. The routes are pills on the right, with the current page filled white. The logo links to the download page. The routes are Download, Demo and Details. Using this bar on every page is still open.
+- **Header:** a sticky forest-green bar (`#1a672c`). The logo sits directly on the green with the name, on the left. The routes are pills on the right, with the current page filled white. The logo links to the download page. The routes are Download, Demo and About. Using this bar on every page is still open.
 - **Page:** paper `#cfe3c9`, ink `#26302a`, Verdana, a 46rem column, and a left-aligned heading with no summary line under it.
 - **Footer:** "A free app created by Jay Moran", then the other pages as outlined green pills. Nothing else.
 - **Aside boxes:** a callout such as the Data Note sits in a box darker than the page (`#bbd6b4`), never white.

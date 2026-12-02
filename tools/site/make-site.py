@@ -6,7 +6,7 @@ nav boxes and footer.
 Sources:
   site/index.html    archive/1121-download-page/prototypes/t/index.html (download)
   site/demo.html     tools/demo-build/out/index.html, from tools/demo-build/build.py (demo)
-  site/details.html  archive/1120-page-trio/prototypes/k/details.html (details)
+  site/about.html    archive/1120-page-trio/prototypes/k/details.html (about)
 """
 import os, re, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,7 +14,7 @@ SITE = os.path.join(ROOT, 'site')
 DL_ROUND = os.path.join(ROOT, 'archive/1121-download-page')
 
 # The standard header bar, nav boxes and footer. The download page builds the
-# same markup from dl.js; demo and details take it from here.
+# same markup from dl.js; demo and about take it from here.
 SHARED_CSS = '''
   /* Shared across the site: header bar, nav boxes, footer */
   .bar { position: sticky; top: 0; z-index: 10; background: #1a672c; box-shadow: 0 2px 8px rgba(20,60,30,.25); }
@@ -50,9 +50,9 @@ ICON = {
 BOX = {
     'download': ('', 'down', 'Download the Java app', 'Bundled distributions and sample data'),
     'demo': ('demo', 'globe', 'In-browser demo', "The quickest look at HappyCamper's core features."),
-    'details': ('', 'shield', 'About', 'How the app is built, and how data is used.'),
+    'about': ('', 'shield', 'About', 'How the app is built, and how data is used.'),
 }
-PAGES = [('Download', 'download'), ('Demo', 'demo'), ('About', 'details')]
+PAGES = [('Download', 'download'), ('Demo', 'demo'), ('About', 'about')]
 
 def bar(here, href, icon='icon.png'):
     items = ''.join('<span aria-current="page">%s</span>' % n if n == here else '<a href="%s">%s</a>' % (href[k], n) for n, k in PAGES)
@@ -68,7 +68,7 @@ def signs(keys, href):
     return '    <h2 class="seealso">See also</h2>\n    <nav class="signs" aria-label="See also">\n' + ''.join(out) + '    </nav>\n'
 
 FOOTER = '  <footer class="sitefoot">\n    <div>A free app created by <a href="https://github.com/jaymoran103">Jay Moran</a></div>\n  </footer>\n'
-HREF = {'download': 'index.html', 'demo': 'demo.html', 'details': 'details.html'}
+HREF = {'download': 'index.html', 'demo': 'demo.html', 'about': 'about.html'}
 
 def sub(text, old, new, count=1):
     assert text.count(old) == count, (text.count(old), old[:70])
@@ -84,7 +84,7 @@ def download():
         h = sub(h, '<link rel="stylesheet" href="../../%s">' % name, '<style>\n%s</style>' % css)
     js = open(os.path.join(DL_ROUND, 'dl.js'), encoding='utf-8').read()
     js = sub(js, 'BASE + "../../site/demo.html"', '"demo.html"')
-    js = sub(js, 'BASE + "../1120-page-trio/prototypes/k/details.html"', '"details.html"')
+    js = sub(js, 'BASE + "../1120-page-trio/prototypes/k/details.html"', '"about.html"')
     h = sub(h, '<script src="../../dl.js"></script>', '<script>\n%s</script>' % js)
     h = h.replace('../../icon.png', 'icon.png')
     return h
@@ -104,11 +104,11 @@ def demo():
     h = sub(h, '    <p class="headline">Catch schedule problems before your campers do</p>\n  </header>', '    <p class="version">In-browser demo</p>\n  </header>')
     h = sub(h, '    <div class="intro">\n', '    <div class="intro">\n      <h2 class="headline">Catch schedule problems before your campers do</h2>\n')
     h = sub(h, '      <a class="dl" href="https://jaymoran103.github.io/happycamper-heart/docs/">Downloads and sample rosters</a>\n', '')
-    h = sub(h, '  </main>\n', signs(['download', 'details'], HREF) + '  </main>\n')
+    h = sub(h, '  </main>\n', signs(['download', 'about'], HREF) + '  </main>\n')
     h = re.sub(r'  <footer>\n    <div>Created by.*?</footer>\n', FOOTER, h, count=1, flags=re.S)
     return h
 
-def details():
+def about():
     h = open(os.path.join(ROOT, 'archive/1120-page-trio/prototypes/k/details.html'), encoding='utf-8').read()
     h = PROTO_BAR.sub('', h, count=1)
     h = h.replace('../../../../site/', '').replace('../a/icon.png', 'icon.png')
@@ -116,8 +116,8 @@ def details():
 
 if __name__ == '__main__':
     os.makedirs(SITE, exist_ok=True)
-    for name, build in (('index.html', download), ('demo.html', demo), ('details.html', details)):
+    for name, build in (('index.html', download), ('demo.html', demo), ('about.html', about)):
         open(os.path.join(SITE, name), 'w', encoding='utf-8').write(build())
     for f in ('icon.png', 'whatsnew.json'):
         shutil.copy(os.path.join(DL_ROUND, f), os.path.join(SITE, f))
-    print('site/index.html, site/demo.html and site/details.html written')
+    print('site/index.html, site/demo.html and site/about.html written')

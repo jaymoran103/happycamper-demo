@@ -157,7 +157,7 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     <nav class="signs" aria-label="See also">
       <a class="ros" id="toRosters" href="#"></a>
       <a class="demo" id="toDemo" href="#"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div><b>In-browser demo</b><span>The quickest look at HappyCamper's core features.</span></div></a>
-      <a id="toDetails" href="#"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>About</b><span>How the app is built, and how data is used.</span></div></a>
+      <a id="toAbout" href="#"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>About</b><span>How the app is built, and how data is used.</span></div></a>
     </nav>
   </main>
   <footer data-foot></footer>
@@ -167,7 +167,7 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     var K = window.DLkit, mine = DL.guess();
     var trust = DL.trustHTML;
     DL.trustHTML = function (k) {
-      return k !== "mac" ? trust(k) : "macOS requires these steps for any app not on the App Store. See <a href=\"" + DL.trust.mac.url + "\">Apple's guide</a> for details. HappyCamper's code is open-source, <a href=\"" + DL.links.details + "\">learn more here</a>.";
+      return k !== "mac" ? trust(k) : "macOS requires these steps for any app not on the App Store. See <a href=\"" + DL.trust.mac.url + "\">Apple's guide</a> for details. HappyCamper's code is open-source, <a href=\"" + DL.links.about + "\">learn more here</a>.";
     };
     function osMod(o) {
       return '<div class="mod" data-os="' + o.id + '" tabindex="0"><span class="badge more">For you</span>' + DL.svg(o.icon) +
@@ -208,7 +208,7 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     r.href = DL.links.rosters;
     r.innerHTML = K.csv + "<div><b>Download demo rosters</b><span>Four sets of sample rosters to demo in the app.</span></div>";
     document.getElementById("toDemo").href = DL.links.demo;
-    document.getElementById("toDetails").href = DL.links.details;
+    document.getElementById("toAbout").href = DL.links.about;
   }
 </script>
 <script>
@@ -228,7 +228,7 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     links: {
       download: "index.html",
       demo: "demo.html",
-      details: "details.html",
+      about: "about.html",
       rosters: REL + "HappyCamper-demo-data.zip"
     },
     tagline: "Analyze activity assignments, catch oversights, and measure preference satisfaction.",
@@ -278,7 +278,7 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     },
     trustHTML: function (key) {
       var t = DL.trust[key];
-      return t.text + ' <a href="' + t.url + '">' + t.guide + "</a>. All of HappyCamper's code is public: <a href=\"" + DL.links.details + '">Details</a>.';
+      return t.text + ' <a href="' + t.url + '">' + t.guide + "</a>. All of HappyCamper's code is public: <a href=\"" + DL.links.about + '">About</a>.';
     }
   });
 
@@ -375,13 +375,13 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     if (head) {
       head.className = "bar";
       head.innerHTML = '<div class="in"><a class="home" href="index.html" aria-label="HappyCamper, download page"><img src="' + DL.icon + '" alt=""><span>HappyCamper</span></a>' +
-        '<nav aria-label="HappyCamper pages"><span aria-current="page">Download</span><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.details + '">About</a></nav></div>';
+        '<nav aria-label="HappyCamper pages"><span aria-current="page">Download</span><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.about + '">About</a></nav></div>';
     }
     var foot = document.querySelector("footer[data-foot]");
     if (foot) {
       foot.className = "sitefoot";
       foot.innerHTML = '<div>A free app created by <a href="https://github.com/jaymoran103">Jay Moran</a></div>' +
-        '<div><nav class="footpills" aria-label="HappyCamper pages"><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.details + '">About</a></nav></div>';
+        '<div><nav class="footpills" aria-label="HappyCamper pages"><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.about + '">About</a></nav></div>';
     }
 
     fetch("https://api.github.com/repos/jaymoran103/happycamper-heart/releases/latest")
