@@ -81,7 +81,7 @@ Round `archive/1120-page-trio`, the Details page (formerly Codebase). The model 
 
 - **Header:** a sticky forest-green bar (`#1a672c`). The logo sits directly on the green with the name, on the left. The routes are pills on the right, with the current page filled white. The logo links to the download page. The routes are Download, Demo and About. Using this bar on every page is still open.
 - **Page:** paper `#cfe3c9`, ink `#26302a`, Verdana, a 46rem column, and a left-aligned heading with no summary line under it.
-- **Footer:** "A free app created by Jay Moran", then the other pages as outlined green pills. Nothing else.
+- **Footer:** one line: "A free app by Jay Moran • Source Code • All Releases • Report a problem". The last three link to happycamper-heart's repo, releases and new issue pages. Pages link to each other only from the header, with no cards or pills at the bottom.
 - **Aside boxes:** a callout such as the Data Note sits in a box darker than the page (`#bbd6b4`), never white.
 - **Diagram boxes:** device `#f4f9f2` with a `#2f7340` edge, internet `#eef5fb` with a `#2b68b8` edge, and a flagged cell in `#f0b9b9`. Green arrows run inside the device and blue arrows cross to the internet. App tiles are 60px white rounded squares with a `#9fb3c8` edge, except the camp app's solid purple. The wild card tile has a dashed edge. Overlapping tiles share only their corners, so no logo is hidden.
 - **Next:** the download and demo pages are unchanged since A. Apply these rules to them.

@@ -1,5 +1,5 @@
-"""Builds the three site pages from their sources, with one shared header bar,
-nav boxes and footer.
+"""Builds the three site pages from their sources, with one shared header bar
+and footer. Pages link to each other only from the header.
 
   python3 -I tools/site/make-site.py
 
@@ -13,8 +13,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 SITE = os.path.join(ROOT, 'site')
 DL_ROUND = os.path.join(ROOT, 'archive/1121-download-page')
 
-# The standard header bar, nav boxes and footer. The download page builds the
-# same markup from dl.js; demo and about take it from here.
+# The standard header bar and footer. The download page builds the same header
+# from dl.js; demo and about take it from here.
 SHARED_CSS = '''
   /* Shared across the site: header bar, nav boxes, footer */
   .bar { position: sticky; top: 0; z-index: 10; background: #1a672c; box-shadow: 0 2px 8px rgba(20,60,30,.25); }
@@ -27,31 +27,11 @@ SHARED_CSS = '''
   .bar nav a:hover { background: rgba(255,255,255,.15); }
   .bar nav span { color: #1a672c; background: #fff; border: 1px solid #fff; }
   @media (max-width: 520px) { .bar .home span { display: none; } .bar nav a, .bar nav span { padding: .25rem .6rem; } }
-  h2.seealso { margin: 2.2rem 0 .6rem; font-size: .95rem; text-align: left; }
-  .signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .7rem; margin: 0; text-align: left; }
-  .signs a { display: flex; align-items: center; gap: .8rem; padding: .75rem .9rem; border-radius: 12px; text-decoration: none; color: #26302a; background: #e6f1e2; border: 1.5px solid #a3c49b; }
-  .signs a.demo { background: #dfeaf6; border-color: #9ab8dc; }
-  .signs a:hover { filter: brightness(1.04); border-color: #1a672c; }
-  .signs a.demo:hover { border-color: #2b68b8; }
-  .signs svg { flex: none; width: 28px; height: 28px; color: #1a672c; }
-  .signs .demo svg { color: #2b68b8; }
-  .signs b { display: block; font-size: .92rem; }
-  .signs .demo b { color: #2b68b8; }
-  .signs span { font-size: .8rem; color: #43524a; }
   footer.sitefoot { margin-top: 3rem; padding-top: 2rem; text-align: center; font-size: .85rem; color: #43524a; }
   footer.sitefoot a { color: inherit; }
+  footer.sitefoot .sep { margin: 0 .15rem; } footer.sitefoot .seg { white-space: nowrap; }
 '''
 
-ICON = {
-    'down': '<path d="M12,3 V15 M7,10.5 L12,15.5 L17,10.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,17 V20 H20 V17" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    'globe': '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4.5" ry="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2,12 H22 M4,7 H20 M4,17 H20" stroke="currentColor" stroke-width="1.6"/>',
-    'shield': '<path d="M12,2 L20,5 V11 Q20,18 12,22 Q4,18 4,11 V5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5,12 L11,14.5 L15.5,9.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-}
-BOX = {
-    'download': ('', 'down', 'Download the Java app', 'Bundled distributions and sample data'),
-    'demo': ('demo', 'globe', 'In-browser demo', "The quickest look at HappyCamper's core features."),
-    'about': ('', 'shield', 'About', 'How the app is built, and how data is used.'),
-}
 PAGES = [('Download', 'download'), ('Demo', 'demo'), ('About', 'about')]
 
 def bar(here, href, icon='icon.png'):
@@ -59,15 +39,24 @@ def bar(here, href, icon='icon.png'):
     return ('<header class="bar">\n  <div class="in">\n    <a class="home" href="%s" aria-label="HappyCamper, download page"><img src="%s" alt=""><span>HappyCamper</span></a>\n'
             '    <nav aria-label="HappyCamper pages">%s</nav>\n  </div>\n</header>\n') % (href['download'], icon, items)
 
-def signs(keys, href):
-    out = []
-    for k in keys:
-        cls, ic, title, line = BOX[k]
-        out.append('      <a%s href="%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><div><b>%s</b><span>%s</span></div></a>\n'
-                   % (' class="%s"' % cls if cls else '', href[k], ICON[ic], title, line))
-    return '    <h2 class="seealso">See also</h2>\n    <nav class="signs" aria-label="See also">\n' + ''.join(out) + '    </nav>\n'
-
-FOOTER = '  <footer class="sitefoot">\n    <div>A free app created by <a href="https://github.com/jaymoran103">Jay Moran</a></div>\n  </footer>\n'
+DL_SOURCE = os.path.join(DL_ROUND, 'prototypes/t/index.html')
+HEART = 'https://github.com/jaymoran103/happycamper-heart'
+SEP = ' <span class="sep" aria-hidden="true">•</span> '
+FOOTER = ('  <footer class="sitefoot">\n    <div>' + SEP.join([
+    '<span class="seg">A free app by <a href="https://github.com/jaymoran103">Jay Moran</a></span>',
+    '<a class="seg" href="%s">Source Code</a>' % HEART,
+    '<a class="seg" href="%s/releases">All Releases</a>' % HEART,
+    '<a class="seg" href="%s/issues/new">Report a problem</a>' % HEART,
+]) + '</div>\n  </footer>\n')
+ROSTERS = 'https://github.com/jaymoran103/happycamper-heart/releases/latest/download/HappyCamper-demo-data.zip'
+CARD_CSS = re.compile(r'^ *(@media [^{]*\{ \.signs |h2\.seealso|\.signs|\.footpills|footer\.sitefoot \.footpills)[^\n]*\n', re.M)
+SAMPLES_CSS = '''  footer.sitefoot .sep { margin: 0 .15rem; } footer.sitefoot .seg { white-space: nowrap; }
+  .samples { margin: 1.2rem 0 0; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+  .samples a.ros { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1rem; border-radius: 8px; border: 1.5px solid var(--blue-edge); background: var(--blue-soft); font-size: .88rem; font-weight: 700; text-decoration: none; }
+  .samples a.ros:hover { border-color: var(--blue); }
+  .samples span { font-size: .8rem; color: var(--soft); }
+'''
+CARDS = re.compile(r'    <h2 class="seealso">See also</h2>\n    <nav class="signs"[\s\S]*?    </nav>\n')
 # GitHub Pages serves demo.html at /demo, so links leave off the extension.
 HREF = {'download': './', 'demo': 'demo', 'about': 'about'}
 PAGE_LINK = re.compile(r'"(index|demo|about)\.html"')
@@ -89,7 +78,7 @@ def sub(text, old, new, count=1):
 PROTO_BAR = re.compile(r'<div class="proto-bar"[\s\S]*?\n</div>\n')
 
 def download():
-    h = open(os.path.join(DL_ROUND, 'prototypes/t/index.html'), encoding='utf-8').read()
+    h = open(DL_SOURCE, encoding='utf-8').read()
     h = PROTO_BAR.sub('', h, count=1)
     h = sub(h, '</title>\n', '</title>\n' + preview('HappyCamper downloads', 'Installers for Mac, Windows and Linux.'))
     for name in ('site.css', 'g2.css'):
@@ -100,6 +89,17 @@ def download():
     js = sub(js, 'BASE + "../1120-page-trio/prototypes/k/details.html"', '"about.html"')
     h = sub(h, '<script src="../../dl.js"></script>', '<script>\n%s</script>' % js)
     h = h.replace('../../icon.png', 'icon.png')
+    # No page cards. The sample rosters sit with the install steps as their own button.
+    h = CARD_CSS.sub('', h)
+    h = sub(h, '</style>\n</head>', SAMPLES_CSS + '</style>\n</head>')
+    h = CARDS.sub('    <p class="samples"><a class="ros" href="%s"><svg class="csv" viewBox="0 0 70 84" aria-hidden="true"><use href="#i-csv"/></svg>Download demo rosters</a>'
+                  '<span>Four sets of sample rosters to demo in the app.</span></p>\n' % ROSTERS, h, count=1)
+    h = re.sub(r'    var fp = document[\s\S]*?document\.getElementById\("toAbout"\)\.href = DL\.links\.about;\n', '', h, count=1)
+    assert 'toRosters' not in h and 'toDemo' not in h
+    h = sub(h, '  <footer data-foot></footer>\n', FOOTER)
+    # The footer is static now, so dl.js no longer fills one in.
+    h, n = re.subn(r'    var foot = document\.querySelector\("footer\[data-foot\]"\);\n[\s\S]*?\n    }\n', '', h, count=1)
+    assert n == 1
     return h
 
 def demo():
@@ -118,7 +118,6 @@ def demo():
     h = sub(h, '    <p class="headline">Catch schedule problems before your campers do</p>\n  </header>', '    <p class="version">In-browser demo</p>\n  </header>')
     h = sub(h, '    <div class="intro">\n', '    <div class="intro">\n      <h2 class="headline">Catch schedule problems before your campers do</h2>\n')
     h = sub(h, '      <a class="dl" href="https://jaymoran103.github.io/happycamper-heart/docs/">Downloads and sample rosters</a>\n', '')
-    h = sub(h, '  </main>\n', signs(['download', 'about'], HREF) + '  </main>\n')
     h = re.sub(r'  <footer>\n    <div>Created by.*?</footer>\n', FOOTER, h, count=1, flags=re.S)
     return h
 
@@ -127,6 +126,10 @@ def about():
     h = PROTO_BAR.sub('', h, count=1)
     h = h.replace('../../../../site/', '').replace('../a/icon.png', 'icon.png')
     h = sub(h, '<title>About HappyCamper</title>\n', '<title>About HappyCamper</title>\n' + preview('About HappyCamper', 'Data, dependencies, and context.'))
+    h = CARD_CSS.sub('', h)
+    h = CARDS.sub('', h, count=1)
+    h = re.sub(r'  <footer class="sitefoot">[\s\S]*?</footer>\n', FOOTER, h, count=1)
+    h = sub(h, '  footer.sitefoot a { color: inherit; }\n', '  footer.sitefoot a { color: inherit; }\n  footer.sitefoot .sep { margin: 0 .15rem; } footer.sitefoot .seg { white-space: nowrap; }\n')
     return h
 
 if __name__ == '__main__':

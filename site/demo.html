@@ -198,19 +198,9 @@
   .bar nav a:hover { background: rgba(255,255,255,.15); }
   .bar nav span { color: #1a672c; background: #fff; border: 1px solid #fff; }
   @media (max-width: 520px) { .bar .home span { display: none; } .bar nav a, .bar nav span { padding: .25rem .6rem; } }
-  h2.seealso { margin: 2.2rem 0 .6rem; font-size: .95rem; text-align: left; }
-  .signs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .7rem; margin: 0; text-align: left; }
-  .signs a { display: flex; align-items: center; gap: .8rem; padding: .75rem .9rem; border-radius: 12px; text-decoration: none; color: #26302a; background: #e6f1e2; border: 1.5px solid #a3c49b; }
-  .signs a.demo { background: #dfeaf6; border-color: #9ab8dc; }
-  .signs a:hover { filter: brightness(1.04); border-color: #1a672c; }
-  .signs a.demo:hover { border-color: #2b68b8; }
-  .signs svg { flex: none; width: 28px; height: 28px; color: #1a672c; }
-  .signs .demo svg { color: #2b68b8; }
-  .signs b { display: block; font-size: .92rem; }
-  .signs .demo b { color: #2b68b8; }
-  .signs span { font-size: .8rem; color: #43524a; }
   footer.sitefoot { margin-top: 3rem; padding-top: 2rem; text-align: center; font-size: .85rem; color: #43524a; }
   footer.sitefoot a { color: inherit; }
+  footer.sitefoot .sep { margin: 0 .15rem; } footer.sitefoot .seg { white-space: nowrap; }
   .sitehead { text-align: center; margin-top: 2rem; }
   .sitehead img { width: 110px; height: 110px; }
   .sitehead h1 { font-size: 2.2rem; line-height: 1.2; margin: .8rem 0 0; }
@@ -285,15 +275,10 @@
       </div>
       <div id="newPanel" role="region" aria-labelledby="newHead"></div>
     </section>
-    <h2 class="seealso">See also</h2>
-    <nav class="signs" aria-label="See also">
-      <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,3 V15 M7,10.5 L12,15.5 L17,10.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,17 V20 H20 V17" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>Download the Java app</b><span>Bundled distributions and sample data</span></div></a>
-      <a href="about"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12,2 L20,5 V11 Q20,18 12,22 Q4,18 4,11 V5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5,12 L11,14.5 L15.5,9.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>About</b><span>How the app is built, and how data is used.</span></div></a>
-    </nav>
   </main>
 
   <footer class="sitefoot">
-    <div>A free app created by <a href="https://github.com/jaymoran103">Jay Moran</a></div>
+    <div><span class="seg">A free app by <a href="https://github.com/jaymoran103">Jay Moran</a></span> <span class="sep" aria-hidden="true">•</span> <a class="seg" href="https://github.com/jaymoran103/happycamper-heart">Source Code</a> <span class="sep" aria-hidden="true">•</span> <a class="seg" href="https://github.com/jaymoran103/happycamper-heart/releases">All Releases</a> <span class="sep" aria-hidden="true">•</span> <a class="seg" href="https://github.com/jaymoran103/happycamper-heart/issues/new">Report a problem</a></div>
   </footer>
 </div>
 

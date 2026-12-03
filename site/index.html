@@ -45,9 +45,6 @@ code { font-size: .85em; background: rgba(0,0,0,.07); padding: .05rem .3rem; bor
 footer.sitefoot { margin-top: 3rem; padding-top: 2rem; text-align: center; font-size: .85rem; color: var(--soft); }
 footer.sitefoot a { color: inherit; }
 footer.sitefoot div + div { margin-top: .6rem; }
-.footpills { display: inline-flex; gap: .35rem; font-size: .82rem; font-weight: 700; }
-footer.sitefoot .footpills a { padding: .2rem .85rem; border-radius: 999px; text-decoration: none; color: var(--link); border: 1px solid var(--link); }
-footer.sitefoot .footpills a:hover { color: var(--page); background: var(--link); }
 
 /* What's new: the pill from the original page */
 details.whatsnew summary { display: inline-flex; align-items: center; gap: .35rem; font-size: .78rem; font-weight: 700; color: var(--link);
@@ -124,25 +121,15 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
   @media (prefers-reduced-motion: reduce) { .acc .mod, .how { transition: none; } .acc .mod.open > *, .acc .mod.open > .more > *, .how.swap > * { animation: none; } }
   @media (max-width: 560px) { .acc { flex-wrap: wrap; } .acc .mod.open { flex: 1 1 100%; order: -1; } }
 
-  h2.seealso { margin: 2.2rem 0 .6rem; font-size: .95rem; }
-  .signs { display: grid; grid-template-columns: 1fr 1fr; gap: .7rem; margin: 0; }
-  .signs a { display: flex; align-items: center; gap: .8rem; padding: .75rem .9rem; border-radius: 12px; text-decoration: none; color: var(--ink); background: var(--mod); border: 1.5px solid var(--mod-edge); }
-  .signs a.demo { background: var(--blue-soft); border-color: var(--blue-edge); }
-  .signs a:hover { filter: brightness(1.04); border-color: var(--accent); }
-  .signs a.demo:hover { border-color: var(--blue); }
-  .signs .ic { flex: none; width: 28px; height: 28px; color: var(--accent); }
-  .signs .demo .ic { color: var(--blue); }
-  .signs b { display: block; font-size: .92rem; }
-  .signs .demo b { color: var(--blue); }
-  .signs span { font-size: .8rem; color: var(--soft); }
-  @media (max-width: 600px) { .signs { grid-template-columns: 1fr; } }
 
   .acc .mod.open { background: #f4f9f2; }
   .acc .mod.mine { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 0 6px rgba(26,103,44,.2); }
   .acc .mod .badge { font-size: .66rem; padding: .05rem .6rem; }
-  .signs { grid-template-columns: repeat(3, 1fr); }
-  .signs a.ros .csv { flex: none; width: 26px; height: 31px; }
-  @media (max-width: 720px) { .signs { grid-template-columns: 1fr; } }
+  footer.sitefoot .sep { margin: 0 .15rem; } footer.sitefoot .seg { white-space: nowrap; }
+  .samples { margin: 1.2rem 0 0; display: flex; flex-direction: column; align-items: center; gap: .35rem; text-align: center; }
+  .samples a.ros { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 1rem; border-radius: 8px; border: 1.5px solid var(--blue-edge); background: var(--blue-soft); font-size: .88rem; font-weight: 700; text-decoration: none; }
+  .samples a.ros:hover { border-color: var(--blue); }
+  .samples span { font-size: .8rem; color: var(--soft); }
 </style>
 </head>
 <body>
@@ -157,14 +144,11 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     </div>
     <div class="acc" id="acc"></div>
     <div class="how" id="how"></div>
-    <h2 class="seealso">See also</h2>
-    <nav class="signs" aria-label="See also">
-      <a class="ros" id="toRosters" href="#"></a>
-      <a class="demo" id="toDemo" href="#"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg><div><b>In-browser demo</b><span>The quickest look at HappyCamper's core features.</span></div></a>
-      <a id="toAbout" href="#"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><div><b>About</b><span>How the app is built, and how data is used.</span></div></a>
-    </nav>
+    <p class="samples"><a class="ros" href="https://github.com/jaymoran103/happycamper-heart/releases/latest/download/HappyCamper-demo-data.zip"><svg class="csv" viewBox="0 0 70 84" aria-hidden="true"><use href="#i-csv"/></svg>Download demo rosters</a><span>Four sets of sample rosters to demo in the app.</span></p>
   </main>
-  <footer data-foot></footer>
+  <footer class="sitefoot">
+    <div><span class="seg">A free app by <a href="https://github.com/jaymoran103">Jay Moran</a></span> <span class="sep" aria-hidden="true">•</span> <a class="seg" href="https://github.com/jaymoran103/happycamper-heart">Source Code</a> <span class="sep" aria-hidden="true">•</span> <a class="seg" href="https://github.com/jaymoran103/happycamper-heart/releases">All Releases</a> <span class="sep" aria-hidden="true">•</span> <a class="seg" href="https://github.com/jaymoran103/happycamper-heart/issues/new">Report a problem</a></div>
+  </footer>
 </div>
 <script>
   function render(DL) {
@@ -207,12 +191,6 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     }
     wire(acc, show);
     show(mine);
-    var fp = document.querySelector("footer .footpills"); if (fp) fp.parentNode.remove();
-    var r = document.getElementById("toRosters");
-    r.href = DL.links.rosters;
-    r.innerHTML = K.csv + "<div><b>Download demo rosters</b><span>Four sets of sample rosters to demo in the app.</span></div>";
-    document.getElementById("toDemo").href = DL.links.demo;
-    document.getElementById("toAbout").href = DL.links.about;
   }
 </script>
 <script>
@@ -380,12 +358,6 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
       head.className = "bar";
       head.innerHTML = '<div class="in"><a class="home" href="./" aria-label="HappyCamper, download page"><img src="' + DL.icon + '" alt=""><span>HappyCamper</span></a>' +
         '<nav aria-label="HappyCamper pages"><span aria-current="page">Download</span><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.about + '">About</a></nav></div>';
-    }
-    var foot = document.querySelector("footer[data-foot]");
-    if (foot) {
-      foot.className = "sitefoot";
-      foot.innerHTML = '<div>A free app created by <a href="https://github.com/jaymoran103">Jay Moran</a></div>' +
-        '<div><nav class="footpills" aria-label="HappyCamper pages"><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.about + '">About</a></nav></div>';
     }
 
     fetch("https://api.github.com/repos/jaymoran103/happycamper-heart/releases/latest")
