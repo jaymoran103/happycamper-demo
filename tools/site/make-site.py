@@ -68,7 +68,12 @@ def signs(keys, href):
     return '    <h2 class="seealso">See also</h2>\n    <nav class="signs" aria-label="See also">\n' + ''.join(out) + '    </nav>\n'
 
 FOOTER = '  <footer class="sitefoot">\n    <div>A free app created by <a href="https://github.com/jaymoran103">Jay Moran</a></div>\n  </footer>\n'
-HREF = {'download': 'index.html', 'demo': 'demo.html', 'about': 'about.html'}
+# GitHub Pages serves demo.html at /demo, so links leave off the extension.
+HREF = {'download': './', 'demo': 'demo', 'about': 'about'}
+PAGE_LINK = re.compile(r'"(index|demo|about)\.html"')
+
+def extensionless(h):
+    return PAGE_LINK.sub(lambda m: '"%s"' % HREF['download' if m.group(1) == 'index' else m.group(1)], h)
 
 def sub(text, old, new, count=1):
     assert text.count(old) == count, (text.count(old), old[:70])
@@ -117,7 +122,7 @@ def about():
 if __name__ == '__main__':
     os.makedirs(SITE, exist_ok=True)
     for name, build in (('index.html', download), ('demo.html', demo), ('about.html', about)):
-        open(os.path.join(SITE, name), 'w', encoding='utf-8').write(build())
+        open(os.path.join(SITE, name), 'w', encoding='utf-8').write(extensionless(build()))
     for f in ('icon.png', 'whatsnew.json'):
         shutil.copy(os.path.join(DL_ROUND, f), os.path.join(SITE, f))
     print('site/index.html, site/demo.html and site/about.html written')

@@ -226,9 +226,9 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     base: BASE,
     icon: BASE + "icon.png",
     links: {
-      download: "index.html",
-      demo: "demo.html",
-      about: "about.html",
+      download: "./",
+      demo: "demo",
+      about: "about",
       rosters: REL + "HappyCamper-demo-data.zip"
     },
     tagline: "Analyze activity assignments, catch oversights, and measure preference satisfaction.",
@@ -374,7 +374,7 @@ ol.strip .gate .pic { outline: 2px solid #f0b429; }
     var head = document.querySelector("header[data-bar]");
     if (head) {
       head.className = "bar";
-      head.innerHTML = '<div class="in"><a class="home" href="index.html" aria-label="HappyCamper, download page"><img src="' + DL.icon + '" alt=""><span>HappyCamper</span></a>' +
+      head.innerHTML = '<div class="in"><a class="home" href="./" aria-label="HappyCamper, download page"><img src="' + DL.icon + '" alt=""><span>HappyCamper</span></a>' +
         '<nav aria-label="HappyCamper pages"><span aria-current="page">Download</span><a href="' + DL.links.demo + '">Demo</a><a href="' + DL.links.about + '">About</a></nav></div>';
     }
     var foot = document.querySelector("footer[data-foot]");
