@@ -43,7 +43,6 @@ DL_SOURCE = os.path.join(DL_ROUND, 'prototypes/t/index.html')
 HEART = 'https://github.com/jaymoran103/happycamper-heart'
 SEP = ' <span class="sep" aria-hidden="true">•</span> '
 FOOTER = ('  <footer class="sitefoot">\n    <div>' + SEP.join([
-    '<span class="seg">A free app by <a href="https://github.com/jaymoran103">Jay Moran</a></span>',
     '<a class="seg" href="%s">Source Code</a>' % HEART,
     '<a class="seg" href="%s/releases">All Releases</a>' % HEART,
     '<a class="seg" href="%s/issues/new">Report a problem</a>' % HEART,
