@@ -75,6 +75,13 @@ PAGE_LINK = re.compile(r'"(index|demo|about)\.html"')
 def extensionless(h):
     return PAGE_LINK.sub(lambda m: '"%s"' % HREF['download' if m.group(1) == 'index' else m.group(1)], h)
 
+# What message apps show in a link preview. Apps need the image as a full URL.
+PREVIEW_IMAGE = 'https://jaymoran103.github.io/happycamper-demo/icon.png'
+
+def preview(title, line):
+    return ('<meta name="description" content="%s">\n<meta property="og:title" content="%s">\n'
+            '<meta property="og:description" content="%s">\n<meta property="og:image" content="%s">\n') % (line, title, line, PREVIEW_IMAGE)
+
 def sub(text, old, new, count=1):
     assert text.count(old) == count, (text.count(old), old[:70])
     return text.replace(old, new)
@@ -84,6 +91,7 @@ PROTO_BAR = re.compile(r'<div class="proto-bar"[\s\S]*?\n</div>\n')
 def download():
     h = open(os.path.join(DL_ROUND, 'prototypes/t/index.html'), encoding='utf-8').read()
     h = PROTO_BAR.sub('', h, count=1)
+    h = sub(h, '</title>\n', '</title>\n' + preview('HappyCamper downloads', 'Installers for Mac, Windows and Linux.'))
     for name in ('site.css', 'g2.css'):
         css = open(os.path.join(DL_ROUND, name), encoding='utf-8').read()
         h = sub(h, '<link rel="stylesheet" href="../../%s">' % name, '<style>\n%s</style>' % css)
@@ -96,6 +104,7 @@ def download():
 
 def demo():
     h = open(os.path.join(ROOT, 'tools/demo-build/out/index.html'), encoding='utf-8').read()
+    h = re.sub(r'<meta name="description" content="[^"]*">\n', preview('HappyCamper', 'In-browser demo of HappyCamper.'), h, count=1)
     h = sub(h, 'padding: 3rem 1.25rem 2rem; }', 'padding: 0 1.25rem 2rem; }')
     # The download page's hero: logo, name, then one bold green line where it shows the version.
     hero = ('  .sitehead { text-align: center; margin-top: 2rem; }\n  .sitehead img { width: 110px; height: 110px; }\n'
@@ -117,6 +126,7 @@ def about():
     h = open(os.path.join(ROOT, 'archive/1120-page-trio/prototypes/k/details.html'), encoding='utf-8').read()
     h = PROTO_BAR.sub('', h, count=1)
     h = h.replace('../../../../site/', '').replace('../a/icon.png', 'icon.png')
+    h = sub(h, '<title>About HappyCamper</title>\n', '<title>About HappyCamper</title>\n' + preview('About HappyCamper', 'Data, dependencies, and context.'))
     return h
 
 if __name__ == '__main__':
