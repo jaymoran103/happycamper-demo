@@ -187,6 +187,26 @@ def about():
     h = sub(h, '<a href="index.html">Download</a>', '<a href="download.html">Download</a>')
     h = sub(h, 'aria-label="HappyCamper, download page"', 'aria-label="HappyCamper home"')
     h = sub(h, '      <h1>About HappyCamper</h1>\n', '      <h1>About</h1>\n')
+    # The home page makes the pitch, so About opens on what the app does with your data.
+    for pattern, text in (
+        (r'<p>HappyCamper is a standalone desktop app[^<]*</p>',
+         '<p>HappyCamper is a desktop app that runs entirely on your computer, comparing camp rosters to catch common errors.</p>'),
+        (r'<h2>What it does</h2>', '<h2>How it works</h2>'),
+        (r"<p>HappyCamper's core utility[^<]*</p>",
+         '<p>HappyCamper is a small Java app that installs like any other program on your computer, with nothing else to set up. '
+         "It's one step in your schedule's path: rosters come in from your camp's app, and a checked, merged roster goes out to wherever your team works.</p>\n"
+         '      <p>The core utility is to simply cross check the two given rosters, flagging missed assignments or data gaps. A set of supplemental filters makes it easy to check for a wider set of potential issues, like aquatic assignments that contradict camper swim levels, or campers with poor preference satisfaction.</p>'),
+        (r'      <p>Additional features offer more advanced analysis[^<]*</p>\n', ''),
+        (r'<p class="figcap">[^<]*</p>',
+         '<p class="figcap">Given a pair of rosters (camper records and activity assignments) HappyCamper merges the two and offers additional review features. Exports are quick and flexible, so you can easily hand off to any other platform.</p>'),
+        (r'<p>HappyCamper was built to outlast its developer\.[^<]*</p>',
+         "<p>HappyCamper's features and filters share one simple design, so adding a new check is a small change, not a rework. "
+         'Throughout the 2026 season, new features went in quickly as camp needs came up, and the app can keep adapting the same way.</p>'),
+        (r'<p>HappyCamper is not meant to replace[^<]*</p>',
+         '<p>HappyCamper is not meant to replace any tool or proven process, but work within existing systems to add a review surface and safety net. All displayed data is derived from the sources you upload, giving you accurate info without a duplicate source of truth.</p>'),
+    ):
+        h, n = re.subn(pattern, lambda m, t=text: t, h, count=1)
+        assert n == 1, pattern
     h = sub(h, '<title>About HappyCamper</title>\n', '<title>About HappyCamper</title>\n' + preview('About HappyCamper', 'Data, dependencies, and context.'))
     h = CARD_CSS.sub('', h)
     h = CARDS.sub('', h, count=1)
