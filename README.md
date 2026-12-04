@@ -26,9 +26,9 @@ See sections below for info on this repo and related codebases.
 
 | Folder | Content |
 | --- | --- |
-| `site/` | The static site: `index.html` (download), `demo.html` (demo) and `about.html` (about). Serve it as-is. |
+| `site/` | The static site: `index.html` (home), `download.html`, `demo.html` and `about.html`. Serve it as-is. |
 | `archive/` | Design rounds kept as a record. `1118-happycamper-demo` is phase 1 and `1120-page-pairing` is phase 2. Phase 1's `index.html` shows its lineage. |
 | `tools/demo-build/` | Builds `demo.html`'s source page from fictional data, and checks it against the real app engine. |
-| `tools/site/` | Rebuilds both site pages with the shared header and footer. |
+| `tools/site/` | Rebuilds the site's four pages with the shared header and footer. |
 | `docs/` | Plans, the deployment runbook, and longer-term notes. |
 </details>

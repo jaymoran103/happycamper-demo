@@ -1,12 +1,14 @@
-"""Builds the three site pages from their sources, with one shared header bar
-and footer. Pages link to each other only from the header.
+"""Builds the site from its sources, with one shared header bar and footer.
+The home page carries the logo and the pitch, with a card for each page; the
+other pages open with a plain title and get straight to their purpose.
 
   python3 -I tools/site/make-site.py
 
 Sources:
-  site/index.html    archive/1121-download-page/prototypes/t/index.html (download)
-  site/demo.html     tools/demo-build/out/index.html, from tools/demo-build/build.py (demo)
-  site/about.html    archive/1120-page-trio/prototypes/k/details.html (about)
+  site/index.html     this file (home)
+  site/download.html  archive/1121-download-page/prototypes/t/index.html (download)
+  site/demo.html      tools/demo-build/out/index.html, from tools/demo-build/build.py (demo)
+  site/about.html     archive/1120-page-trio/prototypes/k/details.html (about)
 """
 import os, re, shutil
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -14,7 +16,7 @@ SITE = os.path.join(ROOT, 'site')
 DL_ROUND = os.path.join(ROOT, 'archive/1121-download-page')
 
 # The standard header bar and footer. The download page builds the same header
-# from dl.js; demo and about take it from here.
+# from dl.js; the other pages take it from here. The logo always goes home.
 SHARED_CSS = '''
   /* Shared across the site: header bar, nav boxes, footer */
   .bar { position: sticky; top: 0; z-index: 10; background: #1a672c; box-shadow: 0 2px 8px rgba(20,60,30,.25); }
@@ -36,8 +38,8 @@ PAGES = [('Download', 'download'), ('Demo', 'demo'), ('About', 'about')]
 
 def bar(here, href, icon='icon.png'):
     items = ''.join('<span aria-current="page">%s</span>' % n if n == here else '<a href="%s">%s</a>' % (href[k], n) for n, k in PAGES)
-    return ('<header class="bar">\n  <div class="in">\n    <a class="home" href="%s" aria-label="HappyCamper, download page"><img src="%s" alt=""><span>HappyCamper</span></a>\n'
-            '    <nav aria-label="HappyCamper pages">%s</nav>\n  </div>\n</header>\n') % (href['download'], icon, items)
+    return ('<header class="bar">\n  <div class="in">\n    <a class="home" href="%s" aria-label="HappyCamper home"><img src="%s" alt=""><span>HappyCamper</span></a>\n'
+            '    <nav aria-label="HappyCamper pages">%s</nav>\n  </div>\n</header>\n') % (href['home'], icon, items)
 
 DL_SOURCE = os.path.join(DL_ROUND, 'prototypes/t/index.html')
 HEART = 'https://github.com/jaymoran103/happycamper-heart'
@@ -56,12 +58,13 @@ SAMPLES_CSS = '''  footer.sitefoot .sep { margin: 0 .15rem; } footer.sitefoot .s
   .samples span { font-size: .8rem; color: var(--soft); }
 '''
 CARDS = re.compile(r'    <h2 class="seealso">See also</h2>\n    <nav class="signs"[\s\S]*?    </nav>\n')
-# GitHub Pages serves demo.html at /demo, so links leave off the extension.
-HREF = {'download': './', 'demo': 'demo', 'about': 'about'}
-PAGE_LINK = re.compile(r'"(index|demo|about)\.html"')
+# Pages link by file name while they are built. GitHub Pages serves demo.html
+# at /demo, so the written pages leave off the extension.
+HREF = {'home': 'index.html', 'download': 'download.html', 'demo': 'demo.html', 'about': 'about.html'}
+PAGE_LINK = re.compile(r'"(index|download|demo|about)\.html"')
 
 def extensionless(h):
-    return PAGE_LINK.sub(lambda m: '"%s"' % HREF['download' if m.group(1) == 'index' else m.group(1)], h)
+    return PAGE_LINK.sub(lambda m: '"./"' if m.group(1) == 'index' else '"%s"' % m.group(1), h)
 
 # What message apps show in a link preview. Apps need the image as a full URL.
 PREVIEW_IMAGE = 'https://jaymoran103.github.io/happycamper-demo/icon.png'
@@ -76,6 +79,62 @@ def sub(text, old, new, count=1):
 
 PROTO_BAR = re.compile(r'<div class="proto-bar"[\s\S]*?\n</div>\n')
 
+ICON = {
+    'down': '<path d="M12,3 V15 M7,10.5 L12,15.5 L17,10.5" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M4,17 V20 H20 V17" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    'globe': '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><ellipse cx="12" cy="12" rx="4.5" ry="10" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2,12 H22 M4,7 H20 M4,17 H20" stroke="currentColor" stroke-width="1.6"/>',
+    'shield': '<path d="M12,2 L20,5 V11 Q20,18 12,22 Q4,18 4,11 V5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5,12 L11,14.5 L15.5,9.5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+}
+
+HOME_CARDS = [  # page, icon, title, line
+    ('download', 'down', 'Download', 'Installers for Mac, Windows, and Linux, plus demo data.'),
+    ('demo', 'globe', 'Demo', "In-browser showcase of HappyCamper's core features."),
+    ('about', 'shield', 'About', 'How HappyCamper is built, and how data is managed.'),
+]
+
+HOME_CSS = '''
+  :root { --accent: #1a672c; --accent-dark: #2f7340; --ink: #26302a; --soft: #43524a; --paper: #cfe3c9; }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { background: var(--paper); }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.6 Verdana, Geneva, sans-serif; }
+  a { color: var(--accent-dark); }
+  .page { width: min(64rem, 100%); margin: 0 auto; padding: 0 1.25rem 3rem; box-sizing: border-box; }
+  .splash { text-align: center; margin-top: 3rem; }
+  .splash img { width: 128px; height: 128px; }
+  .splash h1 { margin: .8rem 0 0; font-size: 2.4rem; line-height: 1.2; }
+  .splash .sell { margin: .6rem auto 0; max-width: 34rem; font-size: 1.15rem; font-weight: 700; color: var(--accent-dark); }
+  .splash p { margin: .7rem 0 0; color: var(--soft); text-align: left; }
+  .splash .sell { text-align: center; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin: 2.5rem 0 0; }
+  .cards a { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1.2rem 1rem 1.1rem; border-radius: 12px; text-align: center; text-decoration: none; color: var(--ink); background: #e6f1e2; border: 1.5px solid #a3c49b; }
+  .cards a:hover { border-color: #1a672c; }
+  .cards svg { width: 30px; height: 30px; color: #1a672c; }
+  .cards a div { display: flex; flex-direction: column; gap: .2rem; }
+  .cards b { font-size: 1rem; }
+  .cards span { font-size: .82rem; line-height: 1.45; color: var(--soft); }
+  @media (max-width: 600px) { .cards { grid-template-columns: 1fr; } .cards a { flex-direction: row; gap: .9rem; text-align: left; } }
+  footer.sitefoot { margin-top: 3rem; padding-top: 2rem; text-align: center; font-size: .85rem; color: var(--soft); }
+'''
+
+# One plain title per page, in the place the logo and name used to be.
+TITLE_CSS = '  .pagetitle { margin: 2.25rem 0 0; font-size: 1.9rem; line-height: 1.2; }\n'
+
+def home():
+    cards = ''.join('      <a href="%s"><svg viewBox="0 0 24 24" aria-hidden="true">%s</svg><div><b>%s</b><span>%s</span></div></a>\n'
+                    % (HREF[k], ICON[ic], title, line) for k, ic, title, line in HOME_CARDS)
+    return ('<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
+            '<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>HappyCamper</title>\n'
+            + preview('HappyCamper', 'Catch schedule problems before your campers do.') +
+            '<link rel="icon" href="icon.png">\n<style>' + SHARED_CSS + HOME_CSS + '</style>\n</head>\n<body>\n'
+            + bar('', HREF) +
+            '<div class="page">\n  <main>\n    <div class="splash">\n'
+            '      <img src="icon.png" alt="">\n      <h1>HappyCamper</h1>\n'
+            '      <p class="sell">Catch schedule problems before your campers do</p>\n'
+            '      <p>HappyCamper validates camp rosters against each other, highlighting gaps like missing assignments, aquatic mismatches, and poor preference satisfaction.</p>\n'
+            '      <p>Filters make it easy to isolate each problem, and presets save your most helpful views. The app stays true to the spreadsheet data that informs it, with straightforward exports for easy handoffs to your team and main platform.</p>\n'
+            '    </div>\n    <nav class="cards" aria-label="HappyCamper pages">\n' + cards + '    </nav>\n  </main>\n'
+            + FOOTER + '</div>\n</body>\n</html>\n')
+
+
 def download():
     h = open(DL_SOURCE, encoding='utf-8').read()
     h = PROTO_BAR.sub('', h, count=1)
@@ -84,10 +143,16 @@ def download():
         css = open(os.path.join(DL_ROUND, name), encoding='utf-8').read()
         h = sub(h, '<link rel="stylesheet" href="../../%s">' % name, '<style>\n%s</style>' % css)
     js = open(os.path.join(DL_ROUND, 'dl.js'), encoding='utf-8').read()
+    js = sub(js, 'download: "index.html"', 'download: "download.html"')
+    js = sub(js, 'href="index.html" aria-label="HappyCamper, download page"', 'href="index.html" aria-label="HappyCamper home"')
     js = sub(js, 'BASE + "../../site/demo.html"', '"demo.html"')
     js = sub(js, 'BASE + "../1120-page-trio/prototypes/k/details.html"', '"about.html"')
     h = sub(h, '<script src="../../dl.js"></script>', '<script>\n%s</script>' % js)
     h = h.replace('../../icon.png', 'icon.png')
+    # The home page has the logo and name, so this page opens with its purpose.
+    h = sub(h, '      <img src="icon.png" alt="HappyCamper logo">\n      <h1>HappyCamper</h1>\n', '      <h1>Download</h1>\n')
+    h = sub(h, '.hero h1 { margin: .8rem 0 0; font-size: 2.2rem; line-height: 1.2; }', '.hero h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }')
+    h = sub(h, '.hero { text-align: center; margin-top: 2rem; }', '.hero { text-align: center; margin-top: 2.25rem; }')
     # No page cards. The sample rosters sit with the install steps as their own button.
     h = CARD_CSS.sub('', h)
     h = sub(h, '</style>\n</head>', SAMPLES_CSS + '</style>\n</head>')
@@ -105,18 +170,13 @@ def demo():
     h = open(os.path.join(ROOT, 'tools/demo-build/out/index.html'), encoding='utf-8').read()
     h = re.sub(r'<meta name="description" content="[^"]*">\n', preview('HappyCamper', 'In-browser demo of HappyCamper.'), h, count=1)
     h = sub(h, 'padding: 3rem 1.25rem 2rem; }', 'padding: 0 1.25rem 2rem; }')
-    # The download page's hero: logo, name, then one bold green line where it shows the version.
-    hero = ('  .sitehead { text-align: center; margin-top: 2rem; }\n  .sitehead img { width: 110px; height: 110px; }\n'
-            '  .sitehead h1 { font-size: 2.2rem; line-height: 1.2; margin: .8rem 0 0; }\n'
-            '  .sitehead .version { margin: .45rem 0 0; font-size: .95rem; font-weight: 700; color: #2f7340; }\n'
-            '  @media (max-width: 820px) { .page { padding-top: 0; } }\n  .intro .headline { margin: 0 0 .75rem; }\n')
-    h = sub(h, '</style>', SHARED_CSS + hero + '</style>')
+    h = sub(h, '</style>', SHARED_CSS + TITLE_CSS + '  @media (max-width: 820px) { .page { padding-top: 0; } }\n</style>')
     h = sub(h, '<body>\n<div class="page">\n', '<body>\n' + bar('Demo', HREF) + '<div class="page">\n')
-    h = sub(h, '<header class="top">', '<header class="top sitehead">')
-    # The headline introduces the overview, so it sits left-aligned above it.
-    h = sub(h, '    <p class="headline">Catch schedule problems before your campers do</p>\n  </header>', '    <p class="version">In-browser demo</p>\n  </header>')
-    h = sub(h, '    <div class="intro">\n', '    <div class="intro">\n      <h2 class="headline">Catch schedule problems before your campers do</h2>\n')
-    h = sub(h, '      <a class="dl" href="https://jaymoran103.github.io/happycamper-heart/docs/">Downloads and sample rosters</a>\n', '')
+    # The pitch lives on the home page, so the demo opens on the demo itself.
+    h, n = re.subn(r'  <header class="top">[\s\S]*?</header>\n', '  <h1 class="pagetitle">In-browser demo</h1>\n', h, count=1)
+    assert n == 1
+    h, n = re.subn(r'    <div class="intro">\n[\s\S]*?    </div>\n', '', h, count=1)
+    assert n == 1
     h = re.sub(r'  <footer>\n    <div>Created by.*?</footer>\n', FOOTER, h, count=1, flags=re.S)
     return h
 
@@ -124,6 +184,9 @@ def about():
     h = open(os.path.join(ROOT, 'archive/1120-page-trio/prototypes/k/details.html'), encoding='utf-8').read()
     h = PROTO_BAR.sub('', h, count=1)
     h = h.replace('../../../../site/', '').replace('../a/icon.png', 'icon.png')
+    h = sub(h, '<a href="index.html">Download</a>', '<a href="download.html">Download</a>')
+    h = sub(h, 'aria-label="HappyCamper, download page"', 'aria-label="HappyCamper home"')
+    h = sub(h, '      <h1>About HappyCamper</h1>\n', '      <h1>About</h1>\n')
     h = sub(h, '<title>About HappyCamper</title>\n', '<title>About HappyCamper</title>\n' + preview('About HappyCamper', 'Data, dependencies, and context.'))
     h = CARD_CSS.sub('', h)
     h = CARDS.sub('', h, count=1)
@@ -133,8 +196,8 @@ def about():
 
 if __name__ == '__main__':
     os.makedirs(SITE, exist_ok=True)
-    for name, build in (('index.html', download), ('demo.html', demo), ('about.html', about)):
+    for name, build in (('index.html', home), ('download.html', download), ('demo.html', demo), ('about.html', about)):
         open(os.path.join(SITE, name), 'w', encoding='utf-8').write(extensionless(build()))
     for f in ('icon.png', 'whatsnew.json'):
         shutil.copy(os.path.join(DL_ROUND, f), os.path.join(SITE, f))
-    print('site/index.html, site/demo.html and site/about.html written')
+    print('site/index.html, download.html, demo.html and about.html written')
