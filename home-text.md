@@ -1,9 +1,13 @@
+
+
+
+
 Home blurb:
 Catch schedule problems before your campers do
 
-Camp schedules balance complex constraints, and the final checks fall to the busiest camp leaders on their busiest day of the session.
+HappyCamper validates camp rosters against each other, highlighting gaps like missing assignments, aquatic mismatches, and poor preference satisfaction.
 
-HappyCamper helps schedulers efficiently catch oversights before they become a problem. The spreadsheet-based UI helps make sense of your data, with highlights for each gap and filters for common issues. For experienced users, custom presets facilitate quick toggling of your most-used displays.
+Filters make it easy to isolate each problem, and presets save your most helpful views. The app stays true to the spreadsheet data that informs it, with straightforward exports for easy handoffs to your team and main platform.
 
 Page descriptions:
 Download: Installers for Mac, Windows, and Linux, plus demo data.
