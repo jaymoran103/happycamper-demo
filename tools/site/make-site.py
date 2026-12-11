@@ -189,8 +189,9 @@ ABOUT_SECTIONS = '''    <section>
 
     <section>
       <h2>Built to outlast its developer</h2>
-      <p>Java is a widely supported language that runs on almost any computer, and the core features and filters all share a simple structure, making it easy to add new ones. Throughout summer 2026, user feedback was quickly implemented and delivered with no big reworks.</p>
-      <p>The app's code is public and free, easy to modify for new camps and new needs. If you're interested in doing so, I'd love to support: reach out to <a href="mailto:jaymorandev@gmail.com">jaymorandev@gmail.com</a> with any questions or ideas!</p>
+      <p>HappyCamper is future-proof wherever possible, requiring minimal support down the road.</p>
+      <p>Java is a widely supported language, great for building extensible apps that can run on any computer. The app code is public and free, making its capabilities transparent, and easy to modify for new camps and new needs. If you're interested in doing so, I'd love to support: reach out to <a href="mailto:jaymorandev@gmail.com">jaymorandev@gmail.com</a> with any questions or ideas!</p>
+      <p>Because it never touches the internet, there's no server to maintain or account system to manage. Any fancier solution risks ending up as one more computer headache for a team whose productive time is better spent outside.</p>
     </section>
 
     <section>
